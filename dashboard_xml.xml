@@ -1,0 +1,57 @@
+<dashboard version="1.1" theme="dark">
+  <label>SSH Login Analytics</label>
+
+  <!-- Panel 1: Failed Logins by User -->
+  <row>
+    <panel>
+      <title>Failed Logins by User</title>
+      <chart>
+        <search>
+          <query>index=ssh_logs sourcetype=openssh_log action=Failed | stats count by user | sort -count</query>
+        </search>
+        <option name="charting.chart">bar</option>
+      </chart>
+    </panel>
+  </row>
+
+  <!-- Panel 2: Login Attempts Over Time -->
+  <row>
+    <panel>
+      <title>Login Attempts Over Time</title>
+      <chart>
+        <search>
+          <query>index=ssh_logs sourcetype=openssh_log | timechart count by action</query>
+        </search>
+        <option name="charting.chart">line</option>
+      </chart>
+    </panel>
+  </row>
+
+  <!-- Panel 3: Top IPs by Login Attempts -->
+  <row>
+    <panel>
+      <title>Top IPs by Login Attempts</title>
+      <chart>
+        <search>
+          <query>index=ssh_logs sourcetype=openssh_log | stats count by ip | sort -count</query>
+        </search>
+        <option name="charting.chart">bar</option>
+      </chart>
+    </panel>
+  </row>
+
+  <!-- Panel 4: Success vs Failure Ratio -->
+  <row>
+    <panel>
+      <title>Success vs Failure Ratio</title>
+      <chart>
+        <search>
+          <query>index=ssh_logs sourcetype=openssh_log | stats count by action</query>
+        </search>
+        <option name="charting.chart">pie</option>
+      </chart>
+    </panel>
+  </row>
+
+</dashboard>
+
