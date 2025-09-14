@@ -15,7 +15,7 @@ Analyze OpenSSH logs to monitor login activity, detect failed attempts, and visu
    - `action` → Accepted / Failed
    - `user` → SSH username
    - `ip` → Source IP
-4. Built a recruiter-ready dashboard with four panels:
+4. Built a dashboard with four panels:
    - Failed Logins by User (bar chart)
    - Login Attempts Over Time (line chart)
    - Top IPs by Login Attempts (table/bar chart)
